@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "birthdays",
-    "version": "6.1.0",
+    "version": "6.1.1",
     "news": {
+      "6.1.1": {
+        "en": "Updated dependencies",
+        "de": "Neue Abhängigkeiten",
+        "ru": "Обновленные зависимости",
+        "pt": "Dependências novas",
+        "nl": "Bijgewerkte afhankelijkheden",
+        "fr": "Dépendances mises à jour",
+        "it": "Dipendenze nuove",
+        "es": "Dependencias actualizadas",
+        "pl": "Zaktualizowane zależności",
+        "uk": "Оновлені залежності",
+        "zh-cn": "更新的依赖关系"
+      },
       "6.1.0": {
         "en": "Increased axios timeout to 30 seconds (for large files)",
         "de": "Erhöhte Axios Timeout auf 30 Sekunden (für große Dateien)",
@@ -80,19 +93,6 @@
         "pl": "Dodano projekt odpowiedzialny\nAktualizacja zależności",
         "uk": "Додано адаптивний дизайн\nОновлені залежності",
         "zh-cn": "添加响应设计\n更新的依赖关系"
-      },
-      "3.0.1": {
-        "en": "Fixed value of nextWeekday in states",
-        "de": "Korrigiert Wert von nextWeekday in Zuständen",
-        "ru": "Фиксированная стоимость следующей недели в штатах",
-        "pt": "Valor fixo de nextWeekday em estados",
-        "nl": "Vaste waarde van volgendeWeekdag in staten",
-        "fr": "Valeur fixe de la prochaine semaine dans les états",
-        "it": "Valore fisso della prossima settimana negli stati",
-        "es": "Valor fijo del próximo miércoles en los estados",
-        "pl": "Wartość stała następnego tygodnia w stanach",
-        "uk": "Фіксована вартість наступногоподії в штатах",
-        "zh-cn": "各州下一周的固定值"
       }
     },
     "titleLang": {

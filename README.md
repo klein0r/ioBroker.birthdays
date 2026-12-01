@@ -46,7 +46,7 @@ iobroker add birthdays
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 6.1.1 (2026-12-01)
 
 * (@klein0r) Updated dependencies
 
@@ -67,12 +67,6 @@ iobroker add birthdays
 
 * (@klein0r) Added option to use manually uploaded ical files
 * (@klein0r) admin 7.6.17 and js-controller 6.0.11 (or later) are required
-
-### 4.0.0 (2025-03-06)
-
-NodeJS >= 20.x and js-controller >= 6 is required
-
-* (@klein0r) Replace webcal url with http (for iCloud)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
