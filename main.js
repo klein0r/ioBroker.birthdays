@@ -149,7 +149,7 @@ class Birthdays extends utils.Adapter {
                         if (configBirthday.isValid() && configBirthday.year() <= this.today.year()) {
                             this.log.debug(`[settings] found birthday: ${birthday.name} (${birthday.year})`);
 
-                            if (this.addBirthday(birthday.name, configBirthday)) {
+                            if (this.addBirthday(birthday.name, configBirthday, false)) {
                                 addedBirthdays++;
                             }
                         } else {
@@ -262,6 +262,7 @@ class Birthdays extends utils.Adapter {
                     if (event.summary !== undefined && !isNaN(event.description) && event.startDate) {
                         const name = event.summary;
                         const birthYear = parseInt(event.description);
+                        const unsure = String(event.description).endsWith('?');
 
                         this.log.debug(
                             `[ical] processing event: ${JSON.stringify(event)} - ${event.isRecurring() ? Object.keys(event.getRecurrenceTypes()) : 'not recurring!'}`,
@@ -286,7 +287,7 @@ class Birthdays extends utils.Adapter {
                                     this.log.info(
                                         `[ical] birthday event of ${name} is not recurring yearly - skipped: ${JSON.stringify(event)}`,
                                     );
-                                } else if (this.addBirthday(name, calendarBirthday)) {
+                                } else if (this.addBirthday(name, calendarBirthday, unsure)) {
                                     // everything okay, add it
                                     addedBirthdays++;
                                 }
@@ -356,7 +357,7 @@ class Birthdays extends utils.Adapter {
                                     if (carddavBirthday.isValid() && carddavBirthday.year() <= this.today.year()) {
                                         this.log.debug(`[carddav] found birthday: ${name} (${carddavBirthday.year()})`);
 
-                                        if (this.addBirthday(name, carddavBirthday)) {
+                                        if (this.addBirthday(name, carddavBirthday, false)) {
                                             addedBirthdays++;
                                         }
                                     } else {
@@ -386,9 +387,10 @@ class Birthdays extends utils.Adapter {
     /**
      * @param {string} name Name
      * @param {moment.Moment} birthday Birthday date
+     * @param {boolean} unsure Unsure if date/year is correct
      * @returns {boolean} Added
      */
-    addBirthday(name, birthday) {
+    addBirthday(name, birthday, unsure) {
         const birthdaysSameName = this.birthdays.find(b => b.name === name);
         if (birthdaysSameName) {
             this.log.warn(
@@ -412,6 +414,7 @@ class Birthdays extends utils.Adapter {
             birthYear: birthday.year(),
             dateFormat: this.formatDate(nextBirthday.toDate()),
             age: nextAge,
+            unsure: unsure,
             currentAgeText: this.getCurrentAgeAsText(birthday),
             daysLeft: nextBirthday.diff(this.today, 'days'),
             _birthday: birthday,
@@ -430,6 +433,7 @@ class Birthdays extends utils.Adapter {
             birthYear: birthday.year(),
             dateFormat: this.formatDate(nextSignificantBirthday.toDate()),
             age: nextSignificantBirthday.diff(birthday, 'years'),
+            unsure: unsure,
             daysLeft: nextSignificantBirthday.diff(this.today, 'days'),
             _birthday: birthday,
             _nextBirthday: nextSignificantBirthday,
@@ -680,6 +684,31 @@ class Birthdays extends utils.Adapter {
             native: {},
         });
         await this.setStateChangedAsync(`${path}.year`, { val: birthdayObj.birthYear, ack: true });
+
+        await this.setObjectNotExistsAsync(`${path}.unsure`, {
+            type: 'state',
+            common: {
+                name: {
+                    en: 'Not sure if date is correct',
+                    de: 'Nicht sicher, ob das Datum stimmt',
+                    ru: 'Не уверен, что дата верна',
+                    pt: 'Não sei se a data é correta',
+                    nl: 'Ik weet niet zeker of de datum juist is',
+                    fr: 'Je ne sais pas si la date est correcte',
+                    it: 'Non so se la data è giusta',
+                    es: 'No sé si la fecha es correcta',
+                    pl: 'Nie jestem pewien, czy data jest poprawna',
+                    uk: 'Не впевнений, чи правильна дата',
+                    'zh-cn': '不确定日期是否正确',
+                },
+                type: 'boolean',
+                role: 'value',
+                read: true,
+                write: false,
+            },
+            native: {},
+        });
+        await this.setStateChangedAsync(`${path}.unsure`, { val: birthdayObj.unsure, ack: true });
 
         await this.setObjectNotExistsAsync(`${path}.daysLeft`, {
             type: 'state',
